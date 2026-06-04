@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EngageHub — Turning Engagement Into Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0d0f1e;
+  --navy2:   #12152a;
+  --navy3:   #181c35;
+  --cyan:    #00d4ff;
+  --purple:  #7b4fd4;
+  --purple2: #9b70f0;
+  --white:   #ffffff;
+  --muted:   rgba(255,255,255,0.55);
+  --border:  rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.13);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── UTILITIES ─── */
+.grad-text {
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--purple2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-label {
+  text-align: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  margin-bottom: 0.7rem;
+}
+
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 3.5rem;
+  font-size: 1rem;
+}
+
+section { padding: 6rem 6%; }
+
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  border: none;
+  border-radius: 50px;
+  padding: 0.85rem 2.2rem;
+  color: var(--navy);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 28px rgba(0,212,255,0.2);
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.88; box-shadow: 0 0 40px rgba(0,212,255,0.32); }
+
+.btn-ghost {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 50px;
+  padding: 0.85rem 2.2rem;
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(0,212,255,0.4); background: rgba(0,212,255,0.05); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 6%;
+  background: rgba(13,15,30,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.45rem; font-weight: 800;
+  background: linear-gradient(90deg, #fff 0%, var(--cyan) 55%, var(--purple2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.nav-links { list-style: none; display: flex; gap: 2rem; }
+.nav-links a { color: var(--muted); font-size: 0.88rem; text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  border: none; border-radius: 50px;
+  padding: 0.55rem 1.5rem;
+  color: var(--navy);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  cursor: pointer; text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* hamburger */
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+.mobile-menu {
+  display: none;
+  position: fixed; top: 62px; left: 0; right: 0;
+  background: rgba(13,15,30,0.97);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 6%;
+  z-index: 199;
+  flex-direction: column; gap: 1.2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: var(--muted); text-decoration: none; font-size: 1rem; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--white); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 6% 5rem;
+  position: relative; overflow: hidden;
+}
+
+.hero-glow-1 {
+  position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,79,212,0.16) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-glow-2 {
+  position: absolute; bottom: -5%; right: -8%;
+  width: 450px; height: 450px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.11) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-glow-3 {
+  position: absolute; bottom: 10%; left: -5%;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,79,212,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Grid overlay */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.22);
+  border-radius: 50px; padding: 0.38rem 1.1rem;
+  font-size: 0.78rem; color: var(--cyan);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  animation: fadeUp 0.7s ease both;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 1.4rem;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.hero-sub {
+  font-size: 1.1rem; color: var(--muted);
+  max-width: 540px; margin: 0 auto 2.6rem;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 5rem; padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  width: 100%; max-width: 700px;
+  animation: fadeUp 0.7s ease 0.45s both;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem; font-weight: 800;
+  background: linear-gradient(90deg, var(--cyan), var(--purple2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; letter-spacing: 0.02em; }
+
+/* ─── SERVICES ─── */
+#services { background: var(--navy2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.4rem; max-width: 1100px; margin: 0 auto;
+}
+
+.service-card {
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 2rem 1.8rem;
+  transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  opacity: 0; transition: opacity 0.22s;
+}
+.service-card:hover { transform: translateY(-5px); border-color: rgba(0,212,255,0.2); box-shadow: 0 12px 40px rgba(0,212,255,0.07); }
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 50px; height: 50px; border-radius: 13px;
+  background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(123,79,212,0.12));
+  border: 1px solid rgba(0,212,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.3rem;
+}
+
+.service-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;
+}
+.service-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+/* ─── PACKAGES ─── */
+#packages { background: var(--navy); }
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+  align-items: start;
+}
+
+.pkg-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 2.2rem;
+  position: relative; overflow: hidden;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.pkg-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.3); }
+
+.pkg-card.featured {
+  border-color: rgba(0,212,255,0.35);
+  background: var(--navy3);
+  transform: scale(1.03);
+}
+.pkg-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+
+.pkg-card.featured::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
+
+.pkg-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: var(--navy);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.3rem 0.9rem; border-radius: 50px;
+  margin-bottom: 1.4rem;
+}
+
+.pkg-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem; font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.pkg-tagline { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.6rem; }
+
+.pkg-divider {
+  height: 1px; background: var(--border);
+  margin-bottom: 1.4rem;
+}
+
+.pkg-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.pkg-features li {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  font-size: 0.88rem; color: rgba(255,255,255,0.8);
+}
+.pkg-features li::before {
+  content: '';
+  width: 16px; height: 16px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  flex-shrink: 0; margin-top: 3px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.pkg-cta {
+  display: block; text-align: center;
+  padding: 0.8rem; border-radius: 50px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 0.9rem;
+  text-decoration: none; transition: 0.2s;
+  cursor: pointer; border: none;
+}
+.pkg-cta-outline {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--white);
+}
+.pkg-cta-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.pkg-cta-filled {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: var(--navy);
+  box-shadow: 0 0 25px rgba(0,212,255,0.2);
+}
+.pkg-cta-filled:hover { opacity: 0.88; box-shadow: 0 0 35px rgba(0,212,255,0.32); }
+
+/* ─── WHY US ─── */
+#why { background: var(--navy2); }
+
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.why-visual {
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem;
+  position: relative; overflow: hidden;
+}
+.why-visual::after {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.1), transparent);
+  pointer-events: none;
+}
+
+.why-visual-title {
+  font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.metric-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.metric-row:last-child { border-bottom: none; }
+.metric-label { font-size: 0.86rem; color: rgba(255,255,255,0.7); min-width: 110px; }
+.metric-bar-wrap {
+  flex: 1; margin: 0 1rem; height: 5px;
+  background: rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden;
+}
+.metric-bar {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  animation: growBar 1.4s cubic-bezier(0.4,0,0.2,1) both;
+  transform-origin: left;
+}
+@keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.metric-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem; font-weight: 700; color: var(--cyan);
+  min-width: 38px; text-align: right;
+}
+
+.why-points { display: flex; flex-direction: column; gap: 1.8rem; }
+.why-point { display: flex; gap: 1rem; align-items: flex-start; }
+.why-icon {
+  width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,79,212,0.1));
+  border: 1px solid rgba(0,212,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.why-point h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.98rem; font-weight: 700; margin-bottom: 0.3rem;
+}
+.why-point p { font-size: 0.86rem; color: var(--muted); }
+
+/* ─── PROCESS ─── */
+#process { background: var(--navy); }
+
+.process-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0; max-width: 1000px; margin: 0 auto;
+  position: relative;
+}
+
+.process-track::before {
+  content: '';
+  position: absolute; top: 28px; left: 12%; right: 12%; height: 1px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  opacity: 0.3;
+}
+
+.process-step { text-align: center; padding: 0 1rem; position: relative; }
+
+.step-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--navy2);
+  border: 1px solid rgba(0,212,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem; font-weight: 800; color: var(--cyan);
+  position: relative; z-index: 1;
+  transition: 0.2s;
+}
+.process-step:hover .step-circle {
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(123,79,212,0.15));
+  border-color: rgba(0,212,255,0.5);
+}
+
+.process-step h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem;
+}
+.process-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+/* ─── TEAM ─── */
+#team { background: var(--navy2); }
+
+.team-grid {
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+  max-width: 700px; margin: 0 auto;
+}
+
+.team-card {
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 2.2rem;
+  text-align: center; flex: 1; min-width: 240px; max-width: 300px;
+  transition: transform 0.22s, border-color 0.22s;
+}
+.team-card:hover { transform: translateY(-4px); border-color: rgba(0,212,255,0.2); }
+
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem; font-weight: 800; color: var(--navy);
+  margin: 0 auto 1.2rem;
+}
+
+.team-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;
+}
+.team-role {
+  font-size: 0.8rem; color: var(--cyan);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 0.8rem;
+}
+.team-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+.team-contact {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  margin-top: 1.2rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+.team-contact a {
+  font-size: 0.8rem; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.team-contact a:hover { color: var(--cyan); }
+
+/* ─── TESTIMONIAL ─── */
+#testimonial { background: var(--navy); }
+
+.testi-card {
+  max-width: 720px; margin: 0 auto;
+  background: var(--navy2);
+  border: 1px solid rgba(0,212,255,0.18);
+  border-radius: 22px; padding: 3rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.testi-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
+
+.testi-quote {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-weight: 600; line-height: 1.5;
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.testi-quote::before { content: '\201C'; color: var(--cyan); font-size: 2rem; line-height: 0; vertical-align: -0.5rem; margin-right: 4px; }
+.testi-quote::after  { content: '\201D'; color: var(--cyan); font-size: 2rem; line-height: 0; vertical-align: -0.5rem; margin-left: 4px; }
+
+.testi-author { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.testi-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 800; color: var(--navy);
+  flex-shrink: 0;
+}
+.testi-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+}
+.testi-biz { font-size: 0.8rem; color: var(--muted); }
+
+/* ─── CTA ─── */
+#contact { background: var(--navy2); }
+
+.cta-box {
+  max-width: 720px; margin: 0 auto;
+  background: var(--navy3);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 24px; padding: 4rem 3rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,79,212,0.13), transparent);
+  pointer-events: none;
+}
+
+.cta-box h2 { margin-bottom: 0.9rem; }
+.cta-box .section-sub { margin-bottom: 2.2rem; }
+
+.contact-chips {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem;
+  margin-top: 2rem;
+}
+.chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 50px; padding: 0.5rem 1.1rem;
+  font-size: 0.82rem; color: var(--muted);
+  text-decoration: none; transition: border-color 0.2s, color 0.2s;
+}
+.chip:hover { border-color: rgba(0,212,255,0.35); color: var(--white); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 6%;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800;
+  background: linear-gradient(90deg, var(--cyan), var(--purple2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+footer p { font-size: 0.78rem; color: var(--muted); }
+
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cyan); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .process-track { grid-template-columns: 1fr 1fr; }
+  .process-track::before { display: none; }
+}
+@media (max-width: 600px) {
+  section { padding: 4rem 5%; }
+  .process-track { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: -1px; }
+  .cta-box { padding: 2.5rem 1.5rem; }
+  .hero-stats { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">EngageHub</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+  <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#packages" class="mobile-link">Packages</a>
+  <a href="#why" class="mobile-link">Why Us</a>
+  <a href="#team" class="mobile-link">Team</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-glow-3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge"><div class="hero-badge-dot"></div> Social Media Management · Nairobi, Kenya</div>
+
+  <h1>Let's Grow<br><span class="grad-text">Your Brand</span></h1>
+
+  <p class="hero-sub">We turn your social media presence into a powerful growth engine — more engagement, more followers, measurable results.</p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Start Growing Today</a>
+    <a href="#packages" class="btn-ghost">View Packages</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">Avg. Engagement Growth</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Platforms Covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Dedicated to Your Brand</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What We Do</p>
+  <h2>Everything Your Brand Needs</h2>
+  <p class="section-sub">From strategy to execution — we handle your social media end-to-end so you can focus on your business.</p>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <h3>Content Creation</h3>
+      <p>Scroll-stopping posts, reels, and graphics crafted to match your brand voice and captivate your audience.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>Social Media Strategy</h3>
+      <p>Data-driven strategies tailored for Instagram, TikTok, Facebook, X, and LinkedIn — built for real growth.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>Community Management</h3>
+      <p>Daily engagement — responding to comments, DMs, and building genuine relationships with your audience.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📢</div>
+      <h3>Paid Ads Management</h3>
+      <p>Targeted ad campaigns that turn your budget into measurable results — clicks, leads, and conversions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Analytics & Reporting</h3>
+      <p>Monthly performance reports that show exactly what's working and where your growth is coming from.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Brand Design</h3>
+      <p>Visual identity, brand assets, and creative direction — making sure every post looks unmistakably yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <p class="section-label">Pricing</p>
+  <h2>Simple, Transparent Packages</h2>
+  <p class="section-sub">Pick the plan that fits your goals. All packages include a free discovery call.</p>
+
+  <div class="packages-grid reveal">
+    <!-- BASIC -->
+    <div class="pkg-card">
+      <div class="pkg-name">Basic</div>
+      <div class="pkg-tagline">Perfect for businesses starting their social media journey</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>3 posts per week</li>
+        <li>1 platform managed</li>
+        <li>Content creation & scheduling</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get Started</a>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name grad-text">Standard</div>
+      <div class="pkg-tagline">Our most popular package for growing brands</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>4–5 posts per week</li>
+        <li>2–3 platforms managed</li>
+        <li>Engagement & community management</li>
+        <li>Content creation & scheduling</li>
+        <li>Monthly strategy review</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-filled">Get Started</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pkg-card">
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-tagline">Complete social media takeover for maximum impact</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>Full management — daily posting</li>
+        <li>All platforms covered</li>
+        <li>Paid ads management</li>
+        <li>Influencer outreach</li>
+        <li>Weekly strategy calls</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get Started</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--muted);">All prices in KES. Custom packages available — <a href="#contact" style="color:var(--cyan);text-decoration:none;">let's talk.</a></p>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <p class="section-label">Why EngageHub</p>
+  <h2>Turning Engagement<br>Into Results</h2>
+  <p class="section-sub">We don't just post content — we build communities that convert.</p>
+
+  <div class="why-grid reveal">
+    <div class="why-visual">
+      <p class="why-visual-title">Average Client Growth</p>
+      <div class="metric-row">
+        <span class="metric-label">Follower Growth</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:85%"></div></div>
+        <span class="metric-val">+85%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Engagement Rate</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:72%;animation-delay:0.15s"></div></div>
+        <span class="metric-val">+72%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Lead Generation</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:90%;animation-delay:0.3s"></div></div>
+        <span class="metric-val">+90%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Brand Reach</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:95%;animation-delay:0.45s"></div></div>
+        <span class="metric-val">+95%</span>
+      </div>
+    </div>
+
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-icon">🌍</div>
+        <div>
+          <h4>Africa-First Perspective</h4>
+          <p>We understand the Kenyan and East African market deeply — local culture, trends, and audience behaviour that matters.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">📋</div>
+        <div>
+          <h4>Full Transparency</h4>
+          <p>You'll always know exactly what we're doing and why. Clear strategies, honest reporting, no surprises.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🤝</div>
+        <div>
+          <h4>Dedicated Account Team</h4>
+          <p>One point of contact who knows your brand inside out — no rotating handoffs, just consistent results.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🎯</div>
+        <div>
+          <h4>Results-First Mindset</h4>
+          <p>Every campaign is tied back to your actual business goals — not vanity metrics, real growth that matters.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <p class="section-label">How It Works</p>
+  <h2>Simple. Effective. Repeatable.</h2>
+  <p class="section-sub">Four clear steps from first call to measurable results.</p>
+
+  <div class="process-track reveal">
+    <div class="process-step">
+      <div class="step-circle">01</div>
+      <h4>Discovery Call</h4>
+      <p>We learn your brand, goals, audience, and competitive landscape.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">02</div>
+      <h4>Strategy Blueprint</h4>
+      <p>A custom social media roadmap built specifically for your brand.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">03</div>
+      <h4>Content & Launch</h4>
+      <p>We create, schedule, publish content and run targeted campaigns.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">04</div>
+      <h4>Optimise & Scale</h4>
+      <p>Monthly analysis — doubling down on what drives the most growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <p class="section-label">The Team</p>
+  <h2>The People Behind<br>Your Growth</h2>
+  <p class="section-sub">A small, focused team with big ambitions for your brand.</p>
+
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="avatar">KM</div>
+      <h3>Kennedy Muriithi</h3>
+      <div class="team-role">Founder & CEO</div>
+      <p>Leads strategy, client relationships, and overall brand growth. Passionate about turning engagement into real business results.</p>
+      <div class="team-contact">
+        <a href="tel:+254712691805">📞 +254 712 691 805</a>
+        <a href="mailto:engagementshub@gmail.com">✉️ engagementshub@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar">DM</div>
+      <h3>Dennis Mutethia</h3>
+      <div class="team-role">Creative Director</div>
+      <p>The visual mind behind EngageHub. Dennis crafts the brand design, creative direction, and visual identity that makes every post stand out.</p>
+      <div class="team-contact">
+        <a href="tel:+254745772564">📞 +254 745 772 564</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <p class="section-label">Client Love</p>
+  <h2>What Our Client Says</h2>
+
+  <div class="testi-card reveal">
+    <p class="testi-quote">Working with EngageHub transformed how our brand shows up online. Within the first month our engagement doubled and we started getting real leads from social media for the first time.</p>
+    <div class="testi-author">
+      <div class="testi-avatar">CL</div>
+      <div>
+        <div class="testi-name">Client Name</div>
+        <div class="testi-biz">Business Owner · Nairobi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact">
+  <div class="cta-box reveal">
+    <p class="section-label">Let's Talk</p>
+    <h2>Ready to Grow<br><span class="grad-text">Your Brand?</span></h2>
+    <p class="section-sub">Book a free discovery call with Kennedy. No commitment — just a conversation about your goals and how we can help.</p>
+    <a href="tel:+254712691805" class="btn-primary">Call +254 712 691 805</a>
+    <div class="contact-chips">
+      <a href="mailto:engagementshub@gmail.com" class="chip">✉️ engagementshub@gmail.com</a>
+      <a href="https://maps.google.com/?q=Nairobi,Kenya" class="chip" target="_blank" rel="noopener">📍 Nairobi, Kenya</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">EngageHub</a>
+  <p>Turning Engagement Into Results</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>© 2025 EngageHub. All rights reserved.</p>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open');
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#fff' : '';
+    });
+  });
+</script>
+</body>
+</html>
